@@ -12,6 +12,23 @@
 }
 
 @theme inline {
+  --color-yellow: #facc15;
+  --color-blue: #4477DC;
+  --color-red: #F25553;
+  --color-purple: #AA88FC;
+  --color-cyan: #2FD9F4;
+  --color-peach: #FFAFD3;
+  --color-ice-blue: #A2EEFF;
+  --color-hot-pink: #F271B5;
+  --color-sku-cyan: #5DE6FF;
+  --color-green: #299F64;
+  --color-my-primary: #AA88FC;
+  --color-my-primary-dim: #9366FA;
+  --color-my-secondary: #39CBF4;
+  --color-my-surface: #111526;
+  --color-my-on-surface: #1B1F2F;
+  --color-text-primary: #e1dffb;
+  --color-text-secondary: #94A3B8;
   --font-heading: var(--font-sans);
   --font-sans: 'Poppins', sans-serif;
   --color-sidebar-ring: var(--sidebar-ring);
@@ -127,9 +144,11 @@
   * {
     @apply border-border outline-ring/50;
   }
+
   body {
     @apply bg-background text-foreground;
   }
+
   html {
     @apply font-sans;
   }
