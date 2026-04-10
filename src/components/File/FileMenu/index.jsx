@@ -7,15 +7,14 @@ import FileInfo from '../FileInfo'
 import { FILE_MENU_ACTIONS } from '@/lib/constant'
 import { useStarFile, useTrashFile } from '@/lib/mutations'
 
-const FileMenu = ({ fileId }) => {
-    const [sheetOpen, setSheetOpen] = React.useState(false);
+const FileMenu = ({ fileId, setSheetOpen }) => {
     const { mutate: trashFile, isPending: isTrashPending } = useTrashFile();
     const { mutate: starFile, isPending: isStarPending } = useStarFile();
 
     return (
         <>
             <DropdownMenu>
-                <DropdownMenuTrigger asChild>
+                <DropdownMenuTrigger asChild onClick={(e) => e.stopPropagation()}>
                     <BiDotsVerticalRounded className='size-5!' />
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align='end' className={'bg-my-surface/70 backdrop-blur-2xl border-2 shadow-my-surface shadow'}>
@@ -42,9 +41,6 @@ const FileMenu = ({ fileId }) => {
                     </DropdownMenuGroup>
                 </DropdownMenuContent>
             </DropdownMenu>
-            {sheetOpen &&
-                <FileInfo sheetOpen={sheetOpen} setSheetOpen={setSheetOpen} fileId={fileId} />
-            }
         </>
     )
 }
