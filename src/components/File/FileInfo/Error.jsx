@@ -3,9 +3,9 @@ import { SheetContent } from '@/components/ui/sheet'
 import { AlertCircle, RefreshCw } from 'lucide-react'
 import React from 'react'
 
-const Error = ({error, handleRetry}) => {
+const Error = ({ error, handleRetry }) => {
     return (
-        <SheetContent className='flex flex-col items-center justify-center bg-my-surface'>
+        <>
             <div className='flex flex-col items-center justify-center text-center space-y-6 py-12'>
                 <div className='bg-red-50 dark:bg-red-950 rounded-full p-6'>
                     <AlertCircle className='w-16 h-16 text-red-500' />
@@ -27,7 +27,7 @@ const Error = ({error, handleRetry}) => {
                     Retry
                 </Button>
             </div>
-        </SheetContent>
+        </>
     )
 }
 

@@ -48,8 +48,13 @@ export const SKELETON_COUNT = 12;
 export const OBSERVER_OPTIONS = {
     threshold: 0.1
 };
-export const GRID_CLASSES = 'mt-4 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-5 xl:grid-cols-6 gap-4 max-h-full overflow-auto rounded-lg';
 
+export const MAIN_CONTAINER_CLASSES = 'w-full h-full px-2 md:px-6 flex flex-col overflow-hidden custom-scrollbar bg-[#0D0D1A]'
+export const GRID_CLASSES = 'my-4 pb-8 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-5 xl:grid-cols-6 gap-4 max-h-full rounded-lg bg-[#0D0D1A] ';
+export const DROPDOWN_CLASSES = 'bg-my-surface/70 backdrop-blur-2xl border-2 shadow-my-surface shadow'
+export const DROPDOWN_ITEM_CLASSES = 'cursor-pointer text-text-secondary hover:bg-text-secondary/30!'
+
+export const MODAL_CLASSES = 'bg-my-surface/60 backdrop-blur-2xl border-2 border-my-surface shadow-my-surface shadow'
 export const SIDEBAR_ITEMS = [
     {
         name: 'Home',

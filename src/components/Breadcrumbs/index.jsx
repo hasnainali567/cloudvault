@@ -5,16 +5,60 @@ import {
     BreadcrumbSeparator,
     BreadcrumbLink,
     BreadcrumbPage,
+    BreadcrumbEllipsis,
     Breadcrumb as ShadcnBreadcrumb
 } from '../ui/breadcrumb'
 import { Link } from 'react-router-dom'
+import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuTrigger } from '../ui/dropdown-menu'
+import { Button } from '../ui/button'
+import { DROPDOWN_CLASSES, DROPDOWN_ITEM_CLASSES } from '@/lib/constant'
 
-const Breadcrumb = ({ items = [], children }) => {
+const MAX_VISIBLE = 3 // first + ellipsis + last
+
+const Breadcrumb = ({ items = [], extra = null }) => {
+    const shouldCollapse = items.length > MAX_VISIBLE
+
+    const visibleItems = shouldCollapse
+        ? [items[0], null, items[items.length - 1]] // null = ellipsis slot
+        : items
+
+    const hasExtra = extra !== null && extra !== undefined
+    const totalItems = visibleItems.length
+    const dropdownItems = shouldCollapse ? items.slice(1, -1) : [] // items to show in dropdown when collapsed
+
     return (
         <ShadcnBreadcrumb>
             <BreadcrumbList>
-                {items.map((item, index) => {
-                    const isLast = index === items.length - 1
+                {visibleItems.map((item, index) => {
+                    const isLast = index === totalItems - 1 && !hasExtra
+
+                    // Ellipsis slot
+                    if (item === null) {
+                        return (
+                            <React.Fragment key="ellipsis">
+                                <BreadcrumbItem>
+                                    <DropdownMenu>
+                                        <DropdownMenuTrigger asChild>
+                                            <Button variant='ghost'>
+                                                <BreadcrumbEllipsis />
+                                                <span className='sr-only'>More</span>
+                                            </Button>
+                                        </DropdownMenuTrigger>
+                                        <DropdownMenuContent className={DROPDOWN_CLASSES}>
+                                            <DropdownMenuGroup>
+                                                {dropdownItems.map((dropdownItem) => (
+                                                    <DropdownMenuItem key={dropdownItem.key ?? dropdownItem.label} className={DROPDOWN_ITEM_CLASSES}>
+                                                        <Link to={dropdownItem.href}>{dropdownItem.label}</Link>
+                                                    </DropdownMenuItem>
+                                                ))}
+                                            </DropdownMenuGroup>
+                                        </DropdownMenuContent>
+                                    </DropdownMenu>
+                                </BreadcrumbItem>
+                                <BreadcrumbSeparator />
+                            </React.Fragment>
+                        )
+                    }
 
                     return (
                         <React.Fragment key={item.key ?? item.label}>
@@ -31,19 +75,18 @@ const Breadcrumb = ({ items = [], children }) => {
                         </React.Fragment>
                     )
                 })}
-                {
-                    children &&
-                    (<>
-                        <BreadcrumbSeparator />
-                        <BreadcrumbItem >
+
+                {hasExtra && (
+                    <>
+                        {/* Only show separator if there were items before */}
+                        {items.length > 0 && <BreadcrumbSeparator />}
+                        <BreadcrumbItem>
                             <BreadcrumbPage asChild>
-                                {children}
+                                {extra}
                             </BreadcrumbPage>
                         </BreadcrumbItem>
                     </>
-                    )
-                }
-
+                )}
             </BreadcrumbList>
         </ShadcnBreadcrumb>
     )

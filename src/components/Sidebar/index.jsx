@@ -12,8 +12,6 @@ const AppSidebar = () => {
     const isCollapsed = state === 'collapsed'
     const { folders } = data || []
 
-    console.log(folders);
-    console.log(data);
 
 
     return (

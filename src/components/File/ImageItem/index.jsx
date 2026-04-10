@@ -1,17 +1,18 @@
-import React, { useMemo, useState } from 'react'
+import React, { forwardRef, useMemo, useState } from 'react'
 import { Card, CardContent, CardHeader } from '../../ui/card'
 import { FaFile } from 'react-icons/fa6'
 import FileMenu from '../FileMenu'
 import { formatDate } from '@/helpers'
 import FileInfo from '../FileInfo'
 
-const ImageItem = React.memo(({ file }) => {
+const ImageItem = forwardRef(({ file, isHighlighted }, ref) => {
+    
     const [sheetOpen, setSheetOpen] = useState(false);
     const formattedDate = useMemo(() => formatDate(file.createdAt), [file.createdAt])
 
     return (
         <>
-            <Card onClick={() => setSheetOpen(true)} variant='default' className='bg-my-primary/20 rounded-xl w-full cursor-pointer p-2.5 max-h-40'>
+            <Card ref={ref} onClick={() => setSheetOpen(true)} variant='default' className={`bg-my-primary/20 rounded-xl w-full cursor-pointer p-2.5 max-h-50 ${isHighlighted && 'border-2 border-my-secondary animate-pulse'}`}>
                 <CardHeader className='p-0'>
                     <div className='w-full flex items-center gap-2 overflow-hidden'>
                         <div className='w-full flex items-center gap-2 min-w-0 flex-1'>

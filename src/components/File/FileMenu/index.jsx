@@ -1,13 +1,16 @@
 import React from 'react'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '../../ui/dropdown-menu'
 import { BiDotsVerticalRounded, BiSolidRename, BiSolidTrash } from 'react-icons/bi'
-import { LucideBadgeInfo } from 'lucide-react'
+import { Loader2, LucideBadgeInfo } from 'lucide-react'
 import { FaStar } from 'react-icons/fa6'
 import FileInfo from '../FileInfo'
 import { FILE_MENU_ACTIONS } from '@/lib/constant'
+import { useStarFile, useTrashFile } from '@/lib/mutations'
 
 const FileMenu = ({ fileId }) => {
     const [sheetOpen, setSheetOpen] = React.useState(false);
+    const { mutate: trashFile, isPending: isTrashPending } = useTrashFile();
+    const { mutate: starFile, isPending: isStarPending } = useStarFile();
 
     return (
         <>
@@ -19,21 +22,21 @@ const FileMenu = ({ fileId }) => {
                     <DropdownMenuGroup>
                         <DropdownMenuLabel className={'text-text-secondary font-medium'}>Actions</DropdownMenuLabel>
 
-                        <DropdownMenuItem onSelect={(e) => {e.stopPropagaion(); setSheetOpen(true)}} className='cursor-pointer text-text-secondary hover:bg-text-secondary/30!'>
+                        <DropdownMenuItem onSelect={(e) => { e.preventDefault(); e.stopPropagation(); setSheetOpen(true) }} className='cursor-pointer text-text-secondary hover:bg-text-secondary/30!'>
                             <LucideBadgeInfo className='size-4!' />
                             Details
                         </DropdownMenuItem>
-                        <DropdownMenuItem className='cursor-pointer  text-text-secondary hover:bg-text-secondary/30!'>
-                            <FaStar />
+                        <DropdownMenuItem onSelect={(e) => { e.preventDefault(); e.stopPropagation(); starFile(fileId) }} className='cursor-pointer  text-text-secondary hover:bg-text-secondary/30!'>
+                            {isStarPending ? <Loader2 className='animate-spin' /> : <FaStar />}
                             Favourite
                         </DropdownMenuItem>
-                        <DropdownMenuItem className='cursor-pointer  text-text-secondary hover:bg-text-secondary/30!'>
+                        <DropdownMenuItem onSelect={(e) => { e.preventDefault(); e.stopPropagation(); }} className='cursor-pointer  text-text-secondary hover:bg-text-secondary/30!'>
                             <BiSolidRename />
                             Rename
                         </DropdownMenuItem>
                         <DropdownMenuSeparator />
-                        <DropdownMenuItem className='cursor-pointer  text-text-secondary hover:bg-text-secondary/30!'>
-                            <BiSolidTrash />
+                        <DropdownMenuItem onSelect={(e) => { e.preventDefault(); e.stopPropagation(); trashFile(fileId) }} className='cursor-pointer  text-text-secondary hover:bg-text-secondary/30!'>
+                            {isTrashPending ? <Loader2 className='animate-spin' /> : <BiSolidTrash />}
                             Trash
                         </DropdownMenuItem>
                     </DropdownMenuGroup>

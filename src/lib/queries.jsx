@@ -1,7 +1,7 @@
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query'
 import api from './axios'
 
-const LIMIT = 2
+const LIMIT = 20
 
 
 export const useGetFiles = (filter) => {
@@ -52,13 +52,38 @@ export const useGetFolders = (filter) => {
     return query
 }
 
+export const useGetAll = (filter) => {
+    const url = filter ? `/api/all/${filter}` : '/api/all';
+
+    const query = useInfiniteQuery({
+        queryKey: ['all', filter],
+        queryFn: async ({ pageParam = 0 }) => {
+            const res = await api.get(`${url}?skip=${pageParam}&limit=${LIMIT}`)
+
+            if (res.status !== 200) {
+                throw new Error('Failed to fetch all')
+            }
+
+            return res.data?.data;
+        },
+        getNextPageParam: (lastPage) => {
+            return lastPage?.hasMore ? lastPage?.nextSkip : undefined
+        },
+        staleTime: 1000 * 60 * 5, // 5 minutes
+        gcTime: 1000 * 60 * 10, // Cache for 10 minutes
+    })
+
+    return query
+
+}
+
 
 export const useGetFileDetails = (fileId) => {
 
     return useQuery({
         queryKey: ['fileDetails', fileId],
         queryFn: async () => {
-            const res = await api.get(`/api/files/${fileId}`)
+            const res = await api.get(`/api/files/${fileId}/info`)
             if (res.status !== 200) {
                 throw new Error('Failed to fetch file details')
             }

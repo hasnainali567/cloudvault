@@ -1,29 +1,41 @@
 import React from 'react'
 import { Tabs, TabsList, TabsTrigger } from '../ui/tabs'
-import { File, Folder, Image } from 'lucide-react'
+import { AppWindowIcon, CodeIcon, File, Folder, Image } from 'lucide-react'
 import { Card } from '../ui/card'
+import { useType } from '@/store/useType'
 
-const ViewToggle = ({ type, setType }) => {
+const ViewToggle = () => {
+    const { type, setType } = useType()
+
+    const tabs = [
+        {
+            value: 'all',
+            icon: <AppWindowIcon className='size-6' />,
+            label: 'All'
+        },
+        {
+            value: 'folder',
+            icon: <Folder className='size-6'/>,
+            label: 'Folder'
+        },
+        {
+            value: 'file',
+            icon: <File className='size-6'/>,
+            label: 'File'
+        }
+    ]
+
     return (
-        <Tabs value={type} onValueChange={(value) => setType(value)}>
-            <TabsList className='h-fit gap-1 px-2 py-10 bg-my-primary/20'>
-                {/* <Card >
-                    <div>
-                        Sort By:
-                    </div>
-                </Card> */}
-                <TabsTrigger value='folder' className='data-[state=active]:bg-blue cursor-pointer h-16 w-16 group flex flex-col gap-1'>
-                    <Folder className='size-8 shrink-0 text-text-secondary group-data-[state=active]:text-my-primary' />
-                    <span className='group-data-[state=active]:text-my-primary text-text-secondary'>
-                        Folders
-                    </span>
-                </TabsTrigger>
-                <TabsTrigger value='image' className='data-[state=active]:bg-my-surface/50 backdrop-blur-2xl cursor-pointer h-16 w-16 group flex flex-col gap-1'>
-                    <File className='size-8 shrink-0 text-text-secondary group-data-[state=active]:text-my-primary' />
-                    <span className='group-data-[state=active]:text-my-primary text-text-secondary'>
-                        Files
-                    </span>
-                </TabsTrigger>
+        <Tabs defaultValue="preview" value={type} onValueChange={(value) => setType(value)}>
+            <TabsList className='h-full py-6 px-2 gap-1 bg-my-surface mt-4'>
+                {tabs.map((tab) => (
+                    <TabsTrigger key={tab.value} value={tab.value} className={'cursor-pointer py-4 px-4  data-[state=active]:bg-my-primary/10! data-[state=active]:text-my-primary! data-[state=active]:border-transparent! text-text-secondary! flex items-center gap-2'}>
+                        {tab.icon}
+                        <span className='text-sm'>
+                        {tab.label}
+                        </span>
+                    </TabsTrigger>
+                ))}
             </TabsList>
         </Tabs>
     )

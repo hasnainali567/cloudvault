@@ -1,28 +1,43 @@
-import ItemsGrid from '@/components/ItemsGrid'
 import React from 'react'
 import ViewToggle from '@/components/Tab'
 import Breadcrumb from '@/components/Breadcrumbs'
 import FoldersContainer from '@/components/Folder/FoldersContainer'
-import { useGetFiles, useGetFolders } from '@/lib/queries'
+import { useGetAll } from '@/lib/queries'
 import FilesContainer from '@/components/File/FilesContainer'
+import { useType } from '@/store/useType'
+import { GRID_CLASSES, MAIN_CONTAINER_CLASSES } from '@/lib/constant'
+import Header from '@/components/Header'
+import ItemsContainer from '@/components/ItemsGrid/ItemsContainer'
 
 const Recents = () => {
-  const [type, setType] = React.useState('folder')
+  const { type } = useType();
+  const { data, isLoading } = useGetAll('/recent');
+  const { items } = data && data.pages[0] || []
+
   return (
-    <div className='w-full h-full p-2 md:p-6 flex flex-col overflow-hidden'>
-      <Breadcrumb items={[{key : 'home', label : 'Home', href : '/dashboard'}, {key : 'recents', label : 'Recents', href : '/dashboard/recent'}]} />
+    <div className={MAIN_CONTAINER_CLASSES}>
+      <Header />
+      <Breadcrumb items={[{ key: 'home', label: 'Home', href: '/dashboard' }, { key: 'recents', label: 'Recents', href: '/dashboard/recent' }]} />
 
       <div className='mt-4 h-full min-h-full'>
-        <div className='flex justify-between items-center py-4'>
-          <h1 className='text-3xl font-bold text-white '>My Archives</h1>
-          <ViewToggle setType={setType} type={type} />
+        <div className='flex flex-col justify-between py-4'>
+          <p className='text-my-primary text-sm'>
+            ACCESSED LATELY
+          </p>
+          <h1 className='text-3xl font-bold text-white '>Recent Activity</h1>
         </div>
-        <div className='min-h-full max-h-full h-full'>
+        <ViewToggle />
+        <div className={GRID_CLASSES}>
           {
-            type === 'folder' ? (
-              <FoldersContainer useQuery={useGetFolders} query={'/recent'} emptyMessage='No Recent Folders Yet'  />
-            ) : (
-              <FilesContainer useQuery={useGetFiles} query={'/recent'} emptyMessage='No Recent Files Yet' />
+            type === 'all' ? <ItemsContainer items={items} isLoading={isLoading} /> : null
+          }
+          {
+            type === 'folder' && (
+              <FoldersContainer query={'/recent'} emptyMessage='No Recent Folders Yet' />
+            )}
+          {
+            type === 'file' && (
+              <FilesContainer query={'/recent'} emptyMessage='No Recent Files Yet' />
             )
           }
         </div>
